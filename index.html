@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0a0b">
+<title>عشر حاجات صغيرة — KAVARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg2:#0e0e11;
+  --bone:#f7efe0; --dim:rgba(247,239,224,.46); --dim2:rgba(247,239,224,.16);
+  --red:#e0242b;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--bone);
+  font-family:Cairo,'Segoe UI',system-ui,sans-serif;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom))}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(224,36,43,.10),transparent 62%),
+             radial-gradient(90% 60% at 50% 120%,rgba(0,0,0,.6),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:4;flex:0 0 auto}
+.mark{font-size:11px;letter-spacing:.34em;font-weight:700}
+.mark i{color:var(--red);font-style:normal}
+.count{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.bar{height:1px;background:var(--dim2);margin-top:14px;position:relative;z-index:4;flex:0 0 auto;overflow:hidden}
+.bar__fill{height:100%;width:0;background:var(--red);transition:width .6s var(--ease)}
+
+/* stage */
+.stage{flex:1 1 auto;position:relative;display:grid;place-items:center;z-index:3;min-height:0}
+.ghost{position:absolute;inset:auto;font-family:Cairo,sans-serif;font-weight:900;font-size:min(78vw,58vh);
+  line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(247,239,224,.085);
+  user-select:none;pointer-events:none;display:grid;place-items:center;transform:translateY(-2%)}
+.inner{position:relative;z-index:2;display:grid;gap:18px;justify-items:center;text-align:center;
+  width:100%;max-width:34ch;opacity:1;transform:none;
+  transition:opacity .38s ease,transform .38s var(--ease)}
+.inner.is-out{opacity:0;transform:translateY(10px)}
+.label{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:10px;letter-spacing:.3em;
+  font-weight:700;color:var(--red)}
+.label::before{content:'';width:22px;height:1px;background:var(--red);display:block}
+.line{margin:0;font-weight:900;font-size:clamp(1.72rem,7.9vw,2.6rem);line-height:1.42;letter-spacing:-.005em;
+  text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.sub{margin:0;font-size:13px;line-height:1.9;color:var(--dim);font-weight:400;max-width:26ch}
+.again{margin-top:6px;font-family:inherit;font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--bone);
+  background:transparent;border:1px solid rgba(247,239,224,.28);padding:13px 26px;cursor:pointer;
+  transition:border-color .4s var(--ease),color .4s var(--ease)}
+.again:active{border-color:var(--red);color:var(--red)}
+
+/* foot */
+.foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:4;position:relative}
+.hint{font-size:10.5px;letter-spacing:.24em;color:var(--dim);transition:opacity .4s ease}
+.hint.is-off{opacity:0}
+.dots{display:flex;gap:5px}
+.dots i{width:5px;height:5px;background:var(--dim2);display:block;transition:background .5s var(--ease),width .5s var(--ease)}
+.dots i.on{background:var(--red);width:13px}
+
+/* ---------- the curtain ---------- */
+.veil{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:none}
+.veil__half{position:absolute;top:0;bottom:0;width:51.6%;background-color:#4d080f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='900'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8 0.014' numOctaves='2' seed='9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='900' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,.62) 0px, rgba(0,0,0,.30) 13px, rgba(255,206,196,.13) 24px,
+      rgba(0,0,0,.10) 34px, rgba(0,0,0,.34) 46px, rgba(0,0,0,.62) 58px),
+    repeating-linear-gradient(90deg,
+      rgba(255,214,204,.05) 0px, rgba(0,0,0,.26) 41px, rgba(255,214,204,.04) 83px, rgba(0,0,0,.2) 128px, rgba(255,214,204,.05) 168px),
+    radial-gradient(115% 44% at 50% -8%, rgba(255,120,104,.24), rgba(120,10,18,0) 64%),
+    linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.04) 24%, rgba(0,0,0,.22) 60%, rgba(0,0,0,.86) 100%);
+  background-size:180px 100%,auto,auto,auto,auto;
+  background-repeat:repeat,repeat,repeat,no-repeat,no-repeat;
+  background-blend-mode:overlay,overlay,soft-light,screen,normal;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.7), inset 0 -60px 90px -50px rgba(0,0,0,.9);
+  transition:transform .9s cubic-bezier(.66,.01,.19,1);will-change:transform}
+.veil__half--l{left:0;transform:translateX(-101%)}
+.veil__half--r{right:0;transform:translateX(101%)}
+.veil__half::before{content:'';position:absolute;left:0;right:0;top:0;height:18%;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.veil__half::after{content:'';position:absolute;top:0;bottom:0;width:28%;
+  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.38) 62%,rgba(0,0,0,.66))}
+.veil__half--l::after{right:0}
+.veil__half--r::after{left:0;transform:scaleX(-1)}
+.veil.is-cover .veil__half{transform:none;transition-duration:.58s}
+
+@media(prefers-reduced-motion:reduce){.veil__half,.inner,.hint{transition:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="top">
+  <span class="mark">KAVARA<i>.</i></span>
+  <span class="count" id="count" dir="ltr">— / ١٠</span>
+</header>
+<div class="bar"><div class="bar__fill" id="bar"></div></div>
+
+<main class="stage" id="stage">
+  <div class="ghost" id="ghost" aria-hidden="true">١٠</div>
+  <div class="inner" id="inner">
+    <p class="label" id="label">KAVARA</p>
+    <h1 class="line" id="line">عشر حاجات صغيرة</h1>
+    <p class="sub" id="sub">لحد ما النوم يقرر يجي</p>
+    <button class="again" id="again" hidden>من الأول</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <span class="hint" id="hint">دوسي في أي حاجة</span>
+  <div class="dots" id="dots"></div>
+</footer>
+
+<div class="veil is-cover" id="veil" aria-hidden="true">
+  <div class="veil__half veil__half--l"></div>
+  <div class="veil__half veil__half--r"></div>
+</div>
+
+<script>
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function num(n){ return String(n).split('').map(function(d){return AR[+d]}).join(''); }
+
+  var cards=[
+    {k:'تحدي', t:'خدي نفسين عميقين، وبعدين قولي بصوت عالي: أنا جاية أهزّ المكان الليلة.'},
+    {k:'سؤال', t:'لو صوتك كان لون، كان هيبقى إيه؟ قوليه بصوت عالي. مفيش حد سامع.'},
+    {k:'مجاملة', t:'في ناس بتدخل المكان وتسيب فيه نور من غير ما تكلّم. إنتي واحدة منهم.'},
+    {k:'تحدي', t:'حطي إيدك على قلبك وعدّي خمس نبضات. كده. مفيش مطلوب منك أكتر من كده الليلة.'},
+    {k:'دير', t:'غمضي عينيك تلات ثواني، افتكري حاجة بتضحّكك، وافتحي وقوليها بصوت عالي.'},
+    {k:'سؤال', t:'إيه الأغنية اللي بتحبيها ومش بتعترفي بيها قدام حد؟ قوليها. السر هنا.'},
+    {k:'مجاملة', t:'الهدوء اللي حواليكي مش فراغ، ده حاجة إنتي اللي عاملاها. ناس كتير بتتمنى المساحة دي.'},
+    {k:'تحدي', t:'اكتبي أول حرف من اسمك في الهوا بإيدك، كأنك بتوقّعي على حاجة مهمة.'},
+    {k:'دير', t:'اعملي أوحش وش عندك لمدة ثانية. إحنا بس اللي شايفين، ووعد مش هنقول لحد.'},
+    {k:'مجاملة', t:'آخر واحدة: إنتي مش محتاجة تثبتي حاجة لحد الليلة. خدي الدنيا سهلة، وابقي لطيفة مع نفسك.'}
+  ];
+  var N=cards.length;
+
+  var veil=document.getElementById('veil'),
+      inner=document.getElementById('inner'),
+      elLine=document.getElementById('line'),
+      elSub=document.getElementById('sub'),
+      elLabel=document.getElementById('label'),
+      elGhost=document.getElementById('ghost'),
+      elCount=document.getElementById('count'),
+      elBar=document.getElementById('bar'),
+      elHint=document.getElementById('hint'),
+      elDots=document.getElementById('dots'),
+      elAgain=document.getElementById('again');
+
+  for(var d=0;d<N;d++){ elDots.appendChild(document.createElement('i')); }
+  var dotEls=elDots.children;
+
+  var i=0, busy=true;   /* 0 = cover, 1..N = cards, N+1 = end */
+
+  function render(){
+    if(i===0){
+      elLabel.textContent='KAVARA';
+      elLine.textContent='عشر حاجات صغيرة';
+      elSub.textContent='لحد ما النوم يقرر يجي';
+      elGhost.textContent=num(N);
+      elCount.textContent='— / '+num(N);
+      elBar.style.width='0%';
+      elAgain.hidden=true;
+      elHint.classList.remove('is-off');
+      elHint.textContent='دوسي في أي حاجة';
+    } else if(i<=N){
+      var c=cards[i-1];
+      elLabel.textContent=c.k;
+      elLine.textContent=c.t;
+      elSub.textContent='';
+      elGhost.textContent=num(i);
+      elCount.textContent=num(i)+' / '+num(N);
+      elBar.style.width=(i/N*100)+'%';
+      elAgain.hidden=true;
+      elHint.classList.remove('is-off');
+      elHint.textContent = i===N ? 'آخر واحدة' : 'دوسي للتالي';
+    } else {
+      elLabel.textContent='خلصت';
+      elLine.textContent='تمام. قفلنا الليلة على كده.';
+      elSub.textContent='لو حبيتي تعيدي من الأول، الزرار تحت.';
+      elGhost.textContent='';
+      elCount.textContent=num(N)+' / '+num(N);
+      elBar.style.width='100%';
+      elAgain.hidden=false;
+      elHint.textContent='';
+      elHint.classList.add('is-off');
+    }
+    for(var k=0;k<N;k++){ dotEls[k].className = (i>k+0 && i<=N+1) ? 'on' : ''; }
+  }
+
+  function advance(){
+    if(busy) return;
+    if(i>N){ return; }
+    busy=true;
+    veil.classList.add('is-cover');
+    setTimeout(function(){
+      i++;
+      render();
+      inner.classList.add('is-out');
+      setTimeout(function(){
+        inner.classList.remove('is-out');
+        veil.classList.remove('is-cover');
+        setTimeout(function(){ busy=false; }, 340);
+      }, 90);
+    }, 640);
+  }
+
+  function restart(e){
+    if(e) e.stopPropagation();
+    if(busy) return;
+    busy=true;
+    veil.classList.add('is-cover');
+    setTimeout(function(){
+      i=0; render();
+      veil.classList.remove('is-cover');
+      setTimeout(function(){ busy=false; }, 340);
+    }, 640);
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target===elAgain){ restart(e); return; }
+    advance();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key===' '||e.key==='Enter'||e.key==='ArrowLeft'){ advance(); }
+  });
+
+  render();
+  /* open on load */
+  setTimeout(function(){
+    veil.classList.remove('is-cover');
+    setTimeout(function(){ busy=false; }, 700);
+  }, 260);
+})();
+</script>
+</body>
+</html>
